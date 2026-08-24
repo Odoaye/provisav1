@@ -1,0 +1,56 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowDownRight, ArrowRight, Check, ClipboardCheck, Menu, Search, X } from 'lucide-react';
+
+const services = [
+  ['Profile development', 'Turn a career history into a clear, credible professional narrative.'],
+  ['Case preparation support', 'Bring structure and clarity to an immigration-related case.'],
+  ['Supporting documentation', 'Make the important details easier to verify and trust.'],
+  ['Structured assessment', 'Know what to do next before you invest time and money.']
+];
+
+const people = [
+  ['International professionals', 'Experience built across countries that needs to read coherently in a new context.'],
+  ['High-stakes transitions', 'A significant move, professional submission or new chapter that needs an organised start.'],
+  ['Complex evidence', 'Multiple roles, qualifications, jurisdictions or documents that need a consistent frame.'],
+  ['Referring professionals', 'Clients who would benefit from preparation and organisation before specialist advice.']
+];
+
+export default function Home() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const close = () => setMobileOpen(false);
+  return (
+    <div className="template-two min-h-screen">
+      <div className="bg-primary px-5 py-2 text-center text-[11px] font-semibold tracking-wide text-primary-foreground">A considered starting point for your next international move <span className="ml-2 text-accent">·</span></div>
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 lg:px-8">
+          <a href="#" className="flex items-center gap-3 text-primary">
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-current"><span className="h-3 w-3 rounded-full bg-accent" /></span>
+            <span className="leading-none"><strong className="block text-[15px] tracking-[-.03em]">PROVISA</strong><small className="mt-1 block font-mono-ui text-[8px] tracking-[.19em] opacity-70">WRITERS LTD.</small></span>
+          </a>
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
+            {['About', 'Practice', 'Our process', 'Results', 'FAQ'].map((label) => <a key={label} href={`#${label.toLowerCase().replaceAll(' ', '-')}`} className="text-[12px] font-semibold text-muted-foreground transition-colors hover:text-primary">{label}</a>)}
+          </nav>
+          <div className="hidden items-center gap-2 md:flex"><a href="#contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-[12px] font-bold text-accent-foreground transition hover:-translate-y-0.5">Request an assessment <ArrowRight size={15} /></a></div>
+          <button className="grid h-10 w-10 place-items-center rounded-full border border-border lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? <X size={18} /> : <Menu size={18} />}</button>
+        </div>
+        {mobileOpen && <nav className="border-t border-border bg-background px-5 py-5 lg:hidden"><div className="grid gap-1">{['About', 'Practice', 'Our process', 'Results', 'FAQ'].map((label) => <a onClick={close} key={label} href={`#${label.toLowerCase().replaceAll(' ', '-')}`} className="rounded-xl px-3 py-3 text-sm font-semibold hover:bg-muted">{label}</a>)}</div><a onClick={close} href="#contact" className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent text-sm font-bold">Request an assessment <ArrowRight size={15} /></a></nav>}
+      </header>
+
+      <main>
+        <section className="border-b border-border bg-secondary/35 px-5 py-16 md:px-10 md:py-24"><div className="mx-auto grid max-w-[1240px] items-end gap-12 md:grid-cols-[.95fr_1.05fr]">
+          <div><p className="eyebrow text-accent">Field note / 01 · a professional record</p><h1 className="mt-6 max-w-3xl font-display text-[clamp(3.7rem,8vw,8rem)] leading-[.87] tracking-[-.06em]">Make the<br /><em className="text-accent">work visible.</em></h1><p className="mt-8 max-w-lg text-lg leading-8 text-muted-foreground">A small, exacting practice for professionals whose experience needs a clearer shape before it goes into the world.</p><div className="mt-9 flex flex-wrap gap-4"><a href="#contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground">Open the field guide <ArrowRight size={16} /></a><a href="#our-process" className="inline-flex min-h-12 items-center gap-2 px-2 text-sm font-bold">Read the method <ArrowDownRight size={16} /></a></div></div>
+          <div className="relative"><div className="absolute -left-5 top-8 z-10 max-w-[190px] rotate-[-3deg] bg-accent p-4 text-xs font-bold leading-5 text-accent-foreground shadow-quiet">Good work leaves clues. We help you connect them.</div><img src="/provisa-record.jpg" alt="Printed professional documents, a notebook and pencil arranged for careful review" className="aspect-[1.05] w-full rounded-[1rem] object-cover md:rotate-2" /><div className="absolute -bottom-5 right-5 bg-primary px-5 py-4 font-mono-ui text-xs text-primary-foreground">PROVISA / OBSERVATION</div></div>
+        </div></section>
+        <section id="about" className="mx-auto max-w-[1240px] px-5 py-20 md:px-10 md:py-28"><div className="grid gap-12 md:grid-cols-[.48fr_1.52fr]"><div><p className="eyebrow text-accent">A useful distinction</p><p className="text-2xl font-semibold leading-tight">Your profile is not a résumé. It is the trace of your contribution.</p></div><div className="grid gap-4 sm:grid-cols-2">{[['Read', 'We listen for the work beneath the labels, titles and milestones.'], ['Arrange', 'We organise recognition, evidence and context into a record with rhythm.'], ['Write', 'We make complex work readable without sanding off its substance.'], ['Prepare', 'We help you arrive at the next professional conversation with useful material.']].map(([title, text], i) => <div key={title} className={`border-t border-border pt-5 ${i === 1 ? 'sm:mt-12' : ''}`}><span className="font-mono-ui text-xs text-accent">0{i + 1}</span><h3 className="mt-6 font-display text-3xl">{title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p></div>)}</div></div></section>
+        <section id="practice" className="bg-primary px-5 py-20 text-primary-foreground md:px-10 md:py-28"><div className="mx-auto max-w-[1240px]"><div className="flex flex-wrap items-end justify-between gap-8"><div><p className="eyebrow text-accent">The practice / services and who we help</p><h2 className="max-w-2xl font-display text-4xl leading-tight md:text-6xl">A calm place for the details to line up.</h2></div><a href="#contact" className="inline-flex items-center gap-2 border-b border-primary-foreground/40 pb-2 text-sm font-bold">Start a conversation <ArrowRight size={16} /></a></div><div className="mt-14 grid gap-3 md:grid-cols-2">{services.map(([title, text], index) => <a href="#contact" key={title} className="group flex min-h-[170px] flex-col justify-between border border-primary-foreground/20 p-6 transition hover:bg-primary-foreground hover:text-primary"><span className="flex items-center justify-between font-mono-ui text-xs opacity-65"><span>0{index + 1} / service</span><ArrowRight size={19} /></span><span><strong className="block max-w-[280px] font-display text-2xl font-medium">{title}</strong><span className="mt-3 block text-xs opacity-70">{text}</span></span></a>)}</div><div className="mt-20 border-t border-primary-foreground/20 pt-10"><p className="eyebrow text-accent">Who we help</p><div className="mt-8 grid gap-3 md:grid-cols-4">{people.map(([title, text]) => <div key={title} className="border border-primary-foreground/15 p-5"><strong className="block text-sm">{title}</strong><p className="mt-3 text-xs leading-6 opacity-70">{text}</p></div>)}</div></div></div></section>
+        <section id="our-process" className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:grid-cols-[.8fr_1.2fr] md:px-10 md:py-28"><div><p className="eyebrow text-accent">A considered beginning</p><h2 className="font-display text-4xl leading-tight md:text-6xl">No grand promises. Just a better next conversation.</h2></div><div className="rounded-[2rem] bg-secondary p-8 md:p-12"><ClipboardCheck className="text-primary" size={28} /><h3 className="mt-8 font-display text-3xl">The profile assessment</h3><p className="mt-4 max-w-lg leading-7 text-muted-foreground">A short intake helps us understand your work, recognition, documentation and the question you are really trying to answer.</p><a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground">Start the guided intake <ArrowRight size={16} /></a></div></section>
+        <section id="results" className="bg-secondary/60 px-5 py-20 md:px-10 md:py-24"><div className="mx-auto max-w-[1240px]"><p className="eyebrow text-accent">Results & reflections</p><h2 className="mt-4 max-w-2xl font-display text-4xl md:text-6xl">Useful outcomes begin with honest expectations.</h2><p className="mt-6 max-w-2xl leading-7 text-muted-foreground">Verified client experiences will be added with permission. No invented numbers, borrowed certainty or outcome guarantees.</p></div></section>
+        <section id="faq" className="mx-auto max-w-[900px] px-5 py-20 md:py-28"><p className="eyebrow text-accent">Frequently asked</p><h2 className="mt-4 font-display text-4xl md:text-6xl">The questions worth asking before you begin.</h2><div className="mt-10 divide-y divide-border border-y border-border">{[['Do you offer legal advice?', 'No. We offer preparation, organisation and structured assessment support, not legal advice or representation.'], ['Do you guarantee an outcome?', 'No. We make no guarantees about immigration, employment, admissions or any other decision.'], ['How is information handled?', 'This standalone demo does not send form data to a server. Production intake should use an approved secure process.']].map(([q, a]) => <details key={q} className="py-5"><summary className="cursor-pointer text-base font-bold">{q}</summary><p className="mt-4 text-sm leading-7 text-muted-foreground">{a}</p></details>)}</div></section>
+        <section id="contact" className="bg-primary px-5 py-20 text-primary-foreground md:px-10 md:py-24"><div className="mx-auto max-w-[1240px]"><p className="eyebrow text-accent">Contact the team</p><h2 className="mt-4 max-w-3xl font-display text-4xl md:text-6xl">Bring us the question you are carrying.</h2><a href="mailto:hello@provisawriters.com" className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground">Request an assessment <ArrowRight size={16} /></a></div></section>
+      </main>
+      <footer className="bg-primary px-5 py-10 text-primary-foreground/70 md:px-10"><div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 border-t border-primary-foreground/15 pt-5 text-xs md:flex-row"><span>© 2025 Provisa Writers Ltd. Company details placeholder.</span><span>Built around clarity, not certainty.</span></div></footer>
+    </div>
+  );
+}

@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --background: 39 40% 96%; --foreground: 198 31% 16%; --border: 35 21% 83%; --primary: 184 44% 29%; --primary-foreground: 39 40% 96%; --secondary: 33 68% 83%; --muted: 36 21% 91%; --muted-foreground: 198 14% 43%; --accent: 13 63% 59%; --accent-foreground: 39 40% 96%; }
+* { box-sizing: border-box; border-color: hsl(var(--border)); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: 'Manrope', sans-serif; }
+.template-two { --tw-bg-opacity: 1; }
+.bg-background { background-color: hsl(var(--background)); }.bg-primary { background-color: hsl(var(--primary)); }.bg-secondary { background-color: hsl(var(--secondary)); }.bg-accent { background-color: hsl(var(--accent)); }.bg-muted { background-color: hsl(var(--muted)); }
+.text-primary { color: hsl(var(--primary)); }.text-primary-foreground { color: hsl(var(--primary-foreground)); }.text-accent { color: hsl(var(--accent)); }.text-accent-foreground { color: hsl(var(--accent-foreground)); }.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+.border-border { border-color: hsl(var(--border)); }.font-display { font-family: 'Fraunces', serif; }.font-mono-ui, .eyebrow { font-family: 'DM Mono', monospace; }.eyebrow { font-size: .69rem; letter-spacing: .16em; text-transform: uppercase; }
+.bg-secondary\/35 { background-color: hsl(var(--secondary) / .35); }.bg-secondary\/60 { background-color: hsl(var(--secondary) / .6); }.border-primary-foreground\/20 { border-color: hsl(var(--primary-foreground) / .2); }.border-primary-foreground\/15 { border-color: hsl(var(--primary-foreground) / .15); }.border-primary-foreground\/40 { border-color: hsl(var(--primary-foreground) / .4); }.text-primary-foreground\/70 { color: hsl(var(--primary-foreground) / .7); }.text-primary-foreground\/65 { color: hsl(var(--primary-foreground) / .65); }
+.shadow-quiet { box-shadow: 0 18px 45px hsl(var(--primary) / .08); }
